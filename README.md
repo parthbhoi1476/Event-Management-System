@@ -290,9 +290,11 @@ The repository also includes SQL data scripts for database experimentation and d
 - [MySQL relational schema](./eventflow-mern/backend/15_tables_schema.sql) — extended 15-table database design.
 - [Next.js implementation documentation](./event-management-site/README.md) — additional details and original attribution.
 
-## 👨‍💻 Repository
+## 👨‍💻 Developer
 
-**Parth Bhoi** — Computer Science Engineering, NMIMS MPSTME
+**Parth Bhoi** — Developer of EventFlow (React / Express / MySQL)
+
+Computer Science Engineering Student, NMIMS MPSTME
 
 [GitHub Profile](https://github.com/parthbhoi1476)
 
