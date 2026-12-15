@@ -8,6 +8,9 @@ const router = express.Router();
 router.get("/:email", verifyToken, async (req, res) => {
   try {
     const { email } = req.params;
+    if (req.user.email?.toLowerCase() !== email.toLowerCase()) {
+      return res.status(403).json({ error: "Access denied." });
+    }
     const [rows] = await pool.query(
       "SELECT id, name, email, image, phone, bio, created_at FROM users WHERE email = ?",
       [email]
@@ -28,6 +31,9 @@ router.get("/:email", verifyToken, async (req, res) => {
 router.put("/:email", verifyToken, async (req, res) => {
   try {
     const { email } = req.params;
+    if (req.user.email?.toLowerCase() !== email.toLowerCase()) {
+      return res.status(403).json({ error: "Access denied." });
+    }
     const { name, image, phone, bio } = req.body;
 
     const [result] = await pool.query(
