@@ -162,7 +162,7 @@ cd eventflow-mern/backend
 npm ci
 ```
 
-Create a `.env` file inside `backend/`:
+Copy [the backend environment template](./eventflow-mern/backend/.env.example) to `.env` inside `backend/` and fill in your local values:
 
 ```dotenv
 PORT=5000
@@ -189,7 +189,7 @@ cd eventflow-mern/frontend
 npm ci
 ```
 
-Create a `.env` file inside `frontend/`:
+Copy [the frontend environment template](./eventflow-mern/frontend/.env.example) to `.env` inside `frontend/`:
 
 ```dotenv
 VITE_API_BASE_URL=http://localhost:5000
@@ -212,7 +212,7 @@ cd event-management-site
 npm ci
 ```
 
-Create a `.env.local` file:
+Copy [the Next.js environment template](./event-management-site/.env.example) to `.env.local`:
 
 ```dotenv
 DB_USER=your_mongodb_username
@@ -267,6 +267,8 @@ The active application primarily uses users, events, and bookings. The additiona
 
 The repository also includes SQL data scripts for database experimentation and demonstration.
 
+See [the database ER diagram](./docs/database-design.md) for the table relationships and current implementation scope.
+
 ## 🧪 Development Commands
 
 | Component | Development | Production / build |
@@ -274,6 +276,12 @@ The repository also includes SQL data scripts for database experimentation and d
 | Express backend | `npm run dev` | `npm start` |
 | React frontend | `npm run dev` | `npm run build` |
 | Next.js app | `npm run dev` | `npm run build`, then `npm start` |
+
+### Automated checks
+
+[![EventFlow CI](https://github.com/parthbhoi1476/Event-Management-System/actions/workflows/eventflow-ci.yml/badge.svg)](https://github.com/parthbhoi1476/Event-Management-System/actions/workflows/eventflow-ci.yml)
+
+From `eventflow-mern/backend`, run `npm ci` then `npm test`. The HTTP test suite checks public routes, authentication, admin authorization, and account-level access for bookings and profiles using an isolated database stub. It does not require a live MySQL server. GitHub Actions also builds the React frontend on pushes to `main` and pull requests. The separate Next.js implementation is not covered by this workflow.
 
 ## 🔮 Future Enhancements
 

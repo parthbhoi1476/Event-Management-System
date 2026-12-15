@@ -7,7 +7,10 @@ const router = express.Router();
 // GET /api/booking?email=xxx — user's bookings with event details
 router.get("/", verifyToken, async (req, res) => {
   try {
-    const email = req.query.email;
+    const email = req.user.email?.toLowerCase();
+    if (!email || (req.query.email && String(req.query.email).toLowerCase() !== email)) {
+      return res.status(403).json({ error: "Access denied." });
+    }
     let query = `
       SELECT 
         b.id, b.user_email, b.event_id, b.booking_date,
@@ -41,6 +44,9 @@ router.get("/", verifyToken, async (req, res) => {
 router.post("/", verifyToken, async (req, res) => {
   try {
     const { userEmail, eventId } = req.body;
+    if (userEmail && (typeof userEmail !== "string" || userEmail.toLowerCase() !== req.user.email?.toLowerCase())) {
+      return res.status(403).json({ error: "Access denied." });
+    }
 
     if (!userEmail || !eventId) {
       return res
@@ -89,9 +95,12 @@ router.delete("/:id", verifyToken, async (req, res) => {
     const { id } = req.params;
 
     // Get event ID before deleting to restore capacity
-    const [bookingDetails] = await pool.query("SELECT event_id FROM bookings WHERE id = ?", [id]);
+    const [bookingDetails] = await pool.query("SELECT event_id, user_email FROM bookings WHERE id = ?", [id]);
     if (bookingDetails.length === 0) {
         return res.status(404).json({ error: "Booking not found" });
+    }
+    if (bookingDetails[0].user_email.toLowerCase() !== req.user.email?.toLowerCase()) {
+      return res.status(403).json({ error: "Access denied." });
     }
     const eventId = bookingDetails[0].event_id;
 
