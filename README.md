@@ -33,6 +33,18 @@ This repository contains **two separate full-stack implementations**:
 
 The React/Express/MySQL implementation is the focus of the accompanying academic project report. It uses a MERN-style JavaScript architecture with **MySQL in place of MongoDB**. The Next.js implementation provides a separate MongoDB-based architecture.
 
+## 📸 Application Screenshots
+
+Screenshots captured from the running React frontend using illustrative event records (not live booking data).
+
+**Home page**
+
+![EventFlow home page](./docs/screenshots/home.jpg)
+
+**Event discovery**
+
+![EventFlow event listing](./docs/screenshots/events.jpg)
+
 ## ✨ Key Features
 
 ### 👤 Attendee experience
