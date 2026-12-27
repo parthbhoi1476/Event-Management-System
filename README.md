@@ -1,70 +1,57 @@
-<div align="center">
+# EventFlow
 
-# 🎟️ EventFlow — Event Management System
+[![EventFlow CI](https://github.com/parthbhoi1476/Event-Management-System/actions/workflows/eventflow-ci.yml/badge.svg)](https://github.com/parthbhoi1476/Event-Management-System/actions/workflows/eventflow-ci.yml) &nbsp; [Run locally](#getting-started) · [Database diagram](docs/database-design.md) · [API tests](eventflow-mern/backend/test/api.test.js) · [Project report](EventFlow_Project_Report.md)
 
-**Discover events. Manage experiences. Book tickets with ease.**
+**[Parth Bhoi](https://github.com/parthbhoi1476) · React, Express and MySQL implementation**
 
-A full-stack web application that brings event discovery, event administration, ticket booking, and attendee management together in one platform.
+EventFlow lets attendees find an event, book a ticket and cancel a reservation. Organisers can publish events, set capacity and track bookings.
 
-![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
-![Express.js](https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
-![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
-![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-0F172A?style=for-the-badge&logo=tailwindcss&logoColor=38BDF8)
+[![EventFlow home page with sample events](docs/screenshots/home.jpg)](docs/screenshots/home.jpg)
 
-[Overview](#-overview) · [Features](#-key-features) · [Architecture](#-system-architecture) · [Installation](#-getting-started) · [Documentation](#-project-documentation)
+<details>
+<summary>See the event discovery screen</summary>
 
-</div>
+![EventFlow event listing with sample records](docs/screenshots/events.jpg)
 
----
+Both screenshots use illustrative event records.
 
-## 📌 Overview
+</details>
 
-EventFlow addresses the challenges of fragmented event listings, manual ticket registration, and administrative coordination. Attendees can discover events, view details, reserve tickets, and manage their bookings, while administrators can publish events and oversee platform activity.
+## Follow a booking through the code
 
-This repository contains **two separate full-stack implementations**:
+1. **Identify the attendee.** The [authentication middleware](eventflow-mern/backend/middleware/auth.js) verifies the token. The [booking routes](eventflow-mern/backend/routes/booking.routes.js) check the requested account against that identity.
+2. **Reserve a seat.** The API checks availability and looks for an existing reservation before it inserts a booking and decreases the seat count.
+3. **Cancel a booking.** The API checks ownership before deleting the reservation and returning the seat to the event.
 
-| Implementation | Stack | Location |
+The [HTTP tests](eventflow-mern/backend/test/api.test.js) cover cross-account access, invalid tokens and admin permissions with a database stub. The current implementation updates bookings and seat counts in separate queries. A database transaction and concurrent booking tests are the next steps for handling two people requesting the last seat.
+
+## Choose an implementation
+
+| Application | Stack | Source |
 | --- | --- | --- |
-| **EventFlow (MySQL)** | React, Vite, Node.js, Express.js, MySQL | [`eventflow-mern/`](./eventflow-mern) |
-| **Next.js event platform** | Next.js App Router, React, MongoDB, Auth.js | [`event-management-site/`](./event-management-site) |
+| **EventFlow** · covered by the project report and CI | React, Vite, Express, MySQL | [Frontend](eventflow-mern/frontend) · [Backend](eventflow-mern/backend) |
+| **Separate Next.js application** · original credit to MD. Amdad Islam | Next.js App Router, MongoDB, Auth.js | [Source and attribution](event-management-site/README.md) |
 
-The React/Express/MySQL implementation is the focus of the accompanying academic project report. It uses a MERN-style JavaScript architecture with **MySQL in place of MongoDB**. The Next.js implementation provides a separate MongoDB-based architecture.
+## Key Features
 
-## 📸 Application Screenshots
-
-Screenshots captured from the running React frontend using illustrative event records (not live booking data).
-
-**Home page**
-
-![EventFlow home page](./docs/screenshots/home.jpg)
-
-**Event discovery**
-
-![EventFlow event listing](./docs/screenshots/events.jpg)
-
-## ✨ Key Features
-
-### 👤 Attendee experience
+### Attendee experience
 
 - Register and sign in using email and password.
 - Discover upcoming and recent events, browse categories, and view event details.
 - Reserve tickets and view booking history.
 - Cancel existing bookings.
+- Download booked tickets as PDF files using jsPDF.
 - Manage a user profile.
 
-### 🛠️ Event administration (React/Express/MySQL)
+### Event administration (React/Express/MySQL)
 
 - Create, edit, and delete events through restricted admin routes.
 - Configure venue/location, event date and time, ticket price, and capacity.
 - Track available seats and check for duplicate reservations.
 - Restore available seats when a booking is cancelled.
-- Download booked tickets as PDF files using jsPDF.
 - View administrative statistics and manage users, events, and bookings.
 
-### 🌐 Next.js implementation
+### Next.js implementation
 
 - Integrated frontend and backend using Next.js App Router and route handlers.
 - Auth.js credential and Google OAuth providers.
@@ -72,7 +59,7 @@ Screenshots captured from the running React frontend using illustrative event re
 - MongoDB persistence and JWT-based sessions.
 - Responsive layouts using Tailwind CSS, Framer Motion, and Lenis.
 
-## 🏗️ System Architecture
+## System Architecture
 
 ### React + Express + MySQL
 
@@ -97,7 +84,7 @@ flowchart TD
     D --> E
 ```
 
-## 💻 Technology Stack
+## Technology Stack
 
 | Layer | React / Express version | Next.js version |
 | --- | --- | --- |
@@ -108,7 +95,7 @@ flowchart TD
 | Authentication | JWT, bcryptjs | Auth.js / NextAuth v5, bcryptjs |
 | Supporting tools | Axios, react-hook-form, jsPDF, SweetAlert2 | react-hook-form, SweetAlert2 |
 
-## 📂 Repository Structure
+## Repository Structure
 
 ```text
 Event-Management-System/
@@ -140,7 +127,7 @@ Event-Management-System/
 └── README.md
 ```
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
@@ -148,7 +135,7 @@ Event-Management-System/
 - Node.js 22 LTS (recommended for both implementations)
 - MySQL 8+ for the React/Express version, or MongoDB Atlas for the Next.js version
 
-Clone the repository:
+Clone the repository with Git.
 
 ```bash
 git clone https://github.com/parthbhoi1476/Event-Management-System.git
@@ -159,7 +146,7 @@ cd Event-Management-System
 
 **1. Initialize the database**
 
-Import [`15_tables_schema.sql`](./eventflow-mern/backend/15_tables_schema.sql) into a fresh MySQL database using MySQL Workbench, or run the following from the repository root:
+Import [`15_tables_schema.sql`](./eventflow-mern/backend/15_tables_schema.sql) into a fresh MySQL database using MySQL Workbench, or use the MySQL client from the repository root.
 
 ```bash
 mysql -u root -p < eventflow-mern/backend/15_tables_schema.sql
@@ -174,7 +161,7 @@ cd eventflow-mern/backend
 npm ci
 ```
 
-Copy [the backend environment template](./eventflow-mern/backend/.env.example) to `.env` inside `backend/` and fill in your local values:
+Copy [the backend environment template](./eventflow-mern/backend/.env.example) to `.env` inside `backend/` and fill in your local values.
 
 ```dotenv
 PORT=5000
@@ -201,7 +188,7 @@ cd eventflow-mern/frontend
 npm ci
 ```
 
-Copy [the frontend environment template](./eventflow-mern/frontend/.env.example) to `.env` inside `frontend/`:
+Copy [the frontend environment template](./eventflow-mern/frontend/.env.example) to `.env` inside `frontend/`.
 
 ```dotenv
 VITE_API_BASE_URL=http://localhost:5000
@@ -224,7 +211,7 @@ cd event-management-site
 npm ci
 ```
 
-Copy [the Next.js environment template](./event-management-site/.env.example) to `.env.local`:
+Copy [the Next.js environment template](./event-management-site/.env.example) to `.env.local`.
 
 ```dotenv
 DB_USER=your_mongodb_username
@@ -244,7 +231,7 @@ Open **http://localhost:3000**.
 
 > Keep credentials and authentication secrets in local environment files. Never commit real passwords or tokens to the repository.
 
-## 🔌 REST API Reference (Express version)
+## REST API Reference (Express version)
 
 | Method | Endpoint | Purpose |
 | --- | --- | --- |
@@ -264,9 +251,9 @@ Open **http://localhost:3000**.
 
 Routes requiring authentication accept a bearer token in the `Authorization` header.
 
-## 🗄️ Database Design
+## Database Design
 
-The MySQL implementation includes an extended **15-table relational schema**:
+The MySQL implementation includes an extended **15-table relational schema**.
 
 | Area | Tables |
 | --- | --- |
@@ -275,13 +262,13 @@ The MySQL implementation includes an extended **15-table relational schema**:
 | Junction tables | event_categories, event_speakers, event_sponsors |
 | Transactions and engagement | bookings, payments, tickets, waitlist, reviews |
 
-The active application primarily uses users, events, and bookings. The additional tables are groundwork for expanding the platform, rather than evidence that all corresponding features are implemented.
+The active application primarily uses users, events, and bookings. The other tables support planned features such as waitlists and reviews.
 
 The repository also includes SQL data scripts for database experimentation and demonstration.
 
 See [the database ER diagram](./docs/database-design.md) for the table relationships and current implementation scope.
 
-## 🧪 Development Commands
+## Development Commands
 
 | Component | Development | Production / build |
 | --- | --- | --- |
@@ -291,11 +278,9 @@ See [the database ER diagram](./docs/database-design.md) for the table relations
 
 ### Automated checks
 
-[![EventFlow CI](https://github.com/parthbhoi1476/Event-Management-System/actions/workflows/eventflow-ci.yml/badge.svg)](https://github.com/parthbhoi1476/Event-Management-System/actions/workflows/eventflow-ci.yml)
+From `eventflow-mern/backend`, run `npm ci` then `npm test`. The HTTP test suite checks public routes, authentication, admin authorization, and account-level access for bookings and profiles using an isolated database stub. It does not require a live MySQL server. GitHub Actions also builds the React frontend on pushes to `main` and pull requests. The workflow covers only the React and Express application.
 
-From `eventflow-mern/backend`, run `npm ci` then `npm test`. The HTTP test suite checks public routes, authentication, admin authorization, and account-level access for bookings and profiles using an isolated database stub. It does not require a live MySQL server. GitHub Actions also builds the React frontend on pushes to `main` and pull requests. The separate Next.js implementation is not covered by this workflow.
-
-## 🔮 Future Enhancements
+## Future Enhancements
 
 - Online payment gateway integration and automated receipts.
 - QR-code ticket validation and venue check-in.
@@ -304,13 +289,13 @@ From `eventflow-mern/backend`, run `npm ci` then `npm test`. The HTTP test suite
 - Waitlist, review, and coupon management features.
 - Stronger resource-level authorization, transactional seat reservations, and automated integration tests before production use.
 
-## 📚 Project Documentation
+## Project Documentation
 
 - [EventFlow project report](./EventFlow_Project_Report.md) — system analysis, architecture, database modeling, implementation, and deployment strategy.
 - [MySQL relational schema](./eventflow-mern/backend/15_tables_schema.sql) — extended 15-table database design.
 - [Next.js implementation documentation](./event-management-site/README.md) — additional details and original attribution.
 
-## 👨‍💻 Developer
+## Developer
 
 **Parth Bhoi** — Developer of EventFlow (React / Express / MySQL)
 
@@ -319,11 +304,3 @@ Computer Science Engineering Student, NMIMS MPSTME
 [GitHub Profile](https://github.com/parthbhoi1476)
 
 The Next.js implementation's [original README](./event-management-site/README.md) credits MD. Amdad Islam. The original attribution is retained.
-
----
-
-<div align="center">
-
-**If you find EventFlow useful, consider giving this repository a ⭐.**
-
-</div>
